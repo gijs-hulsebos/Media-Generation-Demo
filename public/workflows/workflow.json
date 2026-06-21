@@ -1,0 +1,82 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# AI Orchestration Workflow\\nHere you can see the nodes flowing.",
+        "height": 200,
+        "width": 300,
+        "color": "#3E3C3C"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [-300, -100],
+      "id": "sticky1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {},
+      "id": "trigger1",
+      "name": "Brief Intake Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [0, 0]
+    },
+    {
+      "parameters": {},
+      "id": "agent1",
+      "name": "Sofia - Research Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [250, 0]
+    },
+    {
+      "parameters": {},
+      "id": "agent2",
+      "name": "Marcus - Creative Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [500, -100]
+    },
+    {
+      "parameters": {},
+      "id": "agent3",
+      "name": "Taylor - Review Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [500, 100]
+    },
+    {
+      "parameters": {},
+      "id": "publish1",
+      "name": "Output - Ready to Publish",
+      "type": "n8n-nodes-base.set",
+      "position": [750, 0]
+    }
+  ],
+  "connections": {
+    "Brief Intake Form": {
+      "main": [
+        [
+          { "node": "Sofia - Research Agent", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Sofia - Research Agent": {
+      "main": [
+        [
+          { "node": "Marcus - Creative Agent", "type": "main", "index": 0 },
+          { "node": "Taylor - Review Agent", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Taylor - Review Agent": {
+      "main": [
+        [
+          { "node": "Output - Ready to Publish", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Marcus - Creative Agent": {
+      "main": [
+        [
+          { "node": "Output - Ready to Publish", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,6626 @@
+{
+  "name": "HITL",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "o1",
+              "name": "status",
+              "value": "approved",
+              "type": "string"
+            },
+            {
+              "id": "o2",
+              "name": "approved_by",
+              "value": "Taylor",
+              "type": "string"
+            },
+            {
+              "id": "o3",
+              "name": "client",
+              "value": "={{ $json.client }}",
+              "type": "string"
+            },
+            {
+              "id": "o4",
+              "name": "platform",
+              "value": "={{ $json.platform }}",
+              "type": "string"
+            },
+            {
+              "id": "o5",
+              "name": "content_type",
+              "value": "={{ $json.content_type }}",
+              "type": "string"
+            },
+            {
+              "id": "o6",
+              "name": "approved_angle",
+              "value": "={{ $json['Approved angle'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "o7",
+              "name": "post_copy",
+              "value": "={{ $json.post_copy }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "93950653-1f7b-417f-9980-92e42dbd1f7f",
+      "name": "Output — Ready to Publish2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1872,
+        2256
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Relay - New Content Brief",
+        "formDescription": "Submit a new content request. Your workflow will move this brief through Sofia (strategy), Marcus (creative), and Taylor (review) before the post is ready.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Client",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Platform",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "LinkedIn"
+                  },
+                  {
+                    "option": "X (Twitter)"
+                  },
+                  {
+                    "option": "Instagram"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Content Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Thought leadership"
+                  },
+                  {
+                    "option": "Product announcement"
+                  },
+                  {
+                    "option": "Customer story"
+                  },
+                  {
+                    "option": "Culture post"
+                  },
+                  {
+                    "option": "Data post"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Topic Hint",
+              "placeholder": "A seed idea or theme — optional"
+            },
+            {
+              "fieldLabel": "Tone Note",
+              "placeholder": "Any specific tone or framing guidance — optional"
+            },
+            {
+              "fieldLabel": "Brand Voice",
+              "defaultValue": "Direct, confident, and human. Short sentences. Active voice. No jargon. Loopin has a clear point of view - state it plainly."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cca0c431-5281-4173-92ab-a75441a56571",
+      "name": "Brief Intake Form1",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -2352,
+        -48
+      ],
+      "webhookId": "f8a212df-3468-4f60-96d3-6cabc5aded60"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "brand_name",
+              "value": "={{ $json.Client }}",
+              "type": "string"
+            },
+            {
+              "id": "c2",
+              "name": "brand_voice",
+              "value": "={{ $json[\"Brand Voice\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "c4",
+              "name": "client",
+              "value": "={{ $json.Client }}",
+              "type": "string"
+            },
+            {
+              "id": "c5",
+              "name": "platform",
+              "value": "={{ $json.Platform }}",
+              "type": "string"
+            },
+            {
+              "id": "c6",
+              "name": "content_type",
+              "value": "={{ $json['Content Type'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c7",
+              "name": "topic_hint",
+              "value": "={{ $json['Topic Hint'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c8",
+              "name": "tone_note",
+              "value": "={{ $json['Tone Note'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "785746a3-e22c-4abc-9d0d-a9870813e846",
+              "name": "submittedAt",
+              "value": "={{ $json.submittedAt }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2e6cce8c-5bd4-4489-af4d-b039823626a4",
+      "name": "Config — Brand + Brief1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1440,
+        -48
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "content": "\n\n \n\n\n",
+        "height": 3088,
+        "width": 5536,
+        "color": "#3E3C3C"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3424,
+        -400
+      ],
+      "typeVersion": 1,
+      "id": "9bb19052-d844-4adb-8dcd-77478be7d3c9",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# PHASE A\n\n## Data Intake",
+        "height": 112,
+        "width": 192,
+        "color": "#F3D2F9"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2656,
+        -48
+      ],
+      "typeVersion": 1,
+      "id": "84d315db-560c-4c7e-89f2-ad5afd411623",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "# PHASE B\n\n## Sofia\n",
+        "height": 112,
+        "width": 192,
+        "color": "#A8E6C0"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2656,
+        512
+      ],
+      "typeVersion": 1,
+      "id": "5a54762d-4ae7-4477-bea6-8d2e56c1c905",
+      "name": "Sticky Note13"
+    },
+    {
+      "parameters": {
+        "content": "# PHASE C\n\n## Marcus",
+        "height": 112,
+        "width": 192,
+        "color": "#FFF75E"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2656,
+        1088
+      ],
+      "typeVersion": 1,
+      "id": "b8102b25-0c67-4533-bc14-d820e0fefe5f",
+      "name": "Sticky Note14"
+    },
+    {
+      "parameters": {
+        "content": "# PHASE D\n\n## Taylor",
+        "height": 112,
+        "width": 192,
+        "color": "#BFDFFD"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2656,
+        1664
+      ],
+      "typeVersion": 1,
+      "id": "b8b77c25-0bce-4007-a6cb-b76ed85ef3fc",
+      "name": "Sticky Note15"
+    },
+    {
+      "parameters": {
+        "content": "# PHASE E\n\n## Data Output",
+        "height": 112,
+        "width": 192,
+        "color": "#FBAE56"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2656,
+        2256
+      ],
+      "typeVersion": 1,
+      "id": "02d5aea4-d4b3-4cdd-8fb8-81f90ae16e87",
+      "name": "Sticky Note16"
+    },
+    {
+      "parameters": {
+        "content": "# Trigger\n## Eval Start",
+        "height": 544,
+        "width": 384,
+        "color": "#99E2B4"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2448,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "614a2a95-b73b-4316-84a1-fb2b642b15b8",
+      "name": "Sticky Note18"
+    },
+    {
+      "parameters": {
+        "content": "# Trigger\n## Eval Start",
+        "height": 544,
+        "width": 384,
+        "color": "#FFF056"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2448,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "44608701-fb21-417c-8e4c-4f3d36b799ab",
+      "name": "Sticky Note19"
+    },
+    {
+      "parameters": {
+        "content": "# Trigger\n## Eval Start",
+        "height": 544,
+        "width": 390,
+        "color": "#A9D5F9"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2448,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "70be86fb-69ea-47ab-83c4-b69912587468",
+      "name": "Sticky Note20"
+    },
+    {
+      "parameters": {
+        "content": "# UPDATE\n### Sofia -> Revision\n### Sofia -> Marcus \n",
+        "height": 544,
+        "width": 384,
+        "color": "#469D89"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -288,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "46186b19-8814-4e5e-8372-6d6cf2b9c867",
+      "name": "Sticky Note21"
+    },
+    {
+      "parameters": {
+        "content": "# Update\n### Marcus -> Revision\n### Marcus -> Taylor",
+        "height": 544,
+        "width": 384,
+        "color": "#FDB833"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -288,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "c8bc4342-f5ba-4c45-8530-a35ca13a1b7c",
+      "name": "Sticky Note22"
+    },
+    {
+      "parameters": {
+        "content": "# Update\n### Taylor -> Revision\n### Taylor -> Output",
+        "height": 544,
+        "width": 390,
+        "color": "#1E88E5"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -288,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "d6035bac-0d31-4d0a-b8ad-d2cf50d36940",
+      "name": "Sticky Note23"
+    },
+    {
+      "parameters": {
+        "content": "# Update\n## Intake -> Sofia",
+        "height": 544,
+        "width": 384,
+        "color": "#DEAAFF"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -288,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "d04cf9c2-75b2-43f1-baed-75751dc1e83c",
+      "name": "Sticky Note24"
+    },
+    {
+      "parameters": {
+        "content": "# Update Team",
+        "height": 544,
+        "width": 390,
+        "color": "#FF8800"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -288,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "45aa4883-d25c-4b7c-9ed2-007cbd177bc0",
+      "name": "Sticky Note25"
+    },
+    {
+      "parameters": {
+        "content": "# Trigger\n## Eval Start",
+        "height": 544,
+        "width": 384,
+        "color": "#FDA43F"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2448,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "f4f8d328-2481-4ed0-b190-99944b86ebb5",
+      "name": "Sticky Note26"
+    },
+    {
+      "parameters": {
+        "content": "# Trigger\n## Eval Start",
+        "height": 544,
+        "width": 384,
+        "color": "#F2CDF9"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2448,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "9d27ee0f-9033-4c98-b914-db6b640acd4b",
+      "name": "Sticky Note27"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw",
+          "mode": "list",
+          "cachedResultName": "HITL - n8n Community Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Submitted At": "={{ $json.submittedAt }}",
+            "Brand Name": "={{ $json.brand_name }}",
+            "Brand Voice": "={{ $json.brand_voice }}",
+            "Platform": "={{ $json.platform }}",
+            "Content Type": "={{ $json.content_type }}",
+            "Topic Hint": "={{ $json.topic_hint }}",
+            "Tone Note": "={{ $json.tone_note }}",
+            "Status": "Input",
+            "Target Step": "Sofia",
+            "Data Input": "Yes"
+          },
+          "matchingColumns": [
+            "Submitted At"
+          ],
+          "schema": [
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Target Step",
+              "displayName": "Target Step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Brand Name",
+              "displayName": "Brand Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Brand Voice",
+              "displayName": "Brand Voice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Platform",
+              "displayName": "Platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Content Type",
+              "displayName": "Content Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Topic Hint",
+              "displayName": "Topic Hint",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tone Note",
+              "displayName": "Tone Note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Data Input",
+              "displayName": "Data Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Feedback",
+              "displayName": "Last Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sofia HITL",
+              "displayName": "Sofia HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved Angle",
+              "displayName": "Approved Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Angle Description",
+              "displayName": "Angle Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Marcus Feedback",
+              "displayName": "Marcus Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Marcus Angle",
+              "displayName": "Marcus Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Marcus Visual Direction",
+              "displayName": "Marcus Visual Direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor Feedback Marcus",
+              "displayName": "Taylor Feedback Marcus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor Sofia Feedback",
+              "displayName": "Taylor Sofia Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor HITL",
+              "displayName": "Taylor HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor Input",
+              "displayName": "Taylor Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -224,
+        -64
+      ],
+      "id": "81a040e3-6980-42cd-9444-81b2928f1807",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aAfp3HJhI2j06ZGZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw",
+          "mode": "list",
+          "cachedResultName": "HITL - n8n Community Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 0,
+            "Status": "Marcus",
+            "Target Step": "Marcus",
+            "Approved Angle": "={{ $json[\"Approved angle\"] }}",
+            "Sofia HITL": "Yes",
+            "Submitted At": "={{ $json.submittedAt }}",
+            "Angle Description": "={{ $json.angle_text }}"
+          },
+          "matchingColumns": [
+            "Submitted At"
+          ],
+          "schema": [
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Target Step",
+              "displayName": "Target Step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Brand Name",
+              "displayName": "Brand Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Brand Voice",
+              "displayName": "Brand Voice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Platform",
+              "displayName": "Platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Content Type",
+              "displayName": "Content Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Topic Hint",
+              "displayName": "Topic Hint",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tone Note",
+              "displayName": "Tone Note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Data Input",
+              "displayName": "Data Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Feedback",
+              "displayName": "Last Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sofia HITL",
+              "displayName": "Sofia HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved Angle",
+              "displayName": "Approved Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Angle Description",
+              "displayName": "Angle Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Marcus Feedback",
+              "displayName": "Marcus Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Marcus Angle",
+              "displayName": "Marcus Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Marcus Visual Direction",
+              "displayName": "Marcus Visual Direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor Feedback Marcus",
+              "displayName": "Taylor Feedback Marcus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor Sofia Feedback",
+              "displayName": "Taylor Sofia Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor HITL",
+              "displayName": "Taylor HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor Input",
+              "displayName": "Taylor Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -224,
+        672
+      ],
+      "id": "45fe2795-41f4-4419-a834-9f75b757d994",
+      "name": "Approval -> Marcus",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aAfp3HJhI2j06ZGZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Approval",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1088,
+        1632
+      ],
+      "id": "f21698af-ac60-4e73-bc96-faf16ff6b47f",
+      "name": "Taylor - HITL",
+      "webhookId": "c630143e-1ab5-480a-ad2f-d63059d0436b"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 720,
+        "width": 2848,
+        "color": "#C7C2C2"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2704,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "5af96680-17dc-4e54-9a29-808fdc4203f8",
+      "name": "Sticky Note28"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 2848,
+        "color": "#B4ACAC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2704,
+        912
+      ],
+      "typeVersion": 1,
+      "id": "8f1071ab-d2f9-4136-a9e2-4adb06ea74b5",
+      "name": "Sticky Note30"
+    },
+    {
+      "parameters": {
+        "content": "# Data Transformation\n## Slack Update",
+        "height": 544,
+        "width": 384,
+        "color": "#78C6A3"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1584,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "71d3f7af-1b1b-492e-af3f-8d05bf8c089a",
+      "name": "Sticky Note33"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 2848,
+        "color": "#817979"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2704,
+        2064
+      ],
+      "typeVersion": 1,
+      "id": "77864900-b50e-4665-8b65-687e7182fc71",
+      "name": "Sticky Note31"
+    },
+    {
+      "parameters": {
+        "content": "# Validation",
+        "height": 544,
+        "width": 384,
+        "color": "#67B99A"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1152,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "95b4835f-40b3-4b85-aedb-b001374f2a42",
+      "name": "Sticky Note35"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 2848,
+        "color": "#AAA1A1"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2704,
+        1488
+      ],
+      "typeVersion": 1,
+      "id": "9d20d3e6-8f7d-4a33-b067-6ddaf5d54e7e",
+      "name": "Sticky Note37"
+    },
+    {
+      "parameters": {
+        "content": "# Routing",
+        "height": 544,
+        "width": 384,
+        "color": "#56AB91"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -720,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "81c0215b-c94f-4b3e-9084-6b82ca12d4c8",
+      "name": "Sticky Note38"
+    },
+    {
+      "parameters": {
+        "content": "# Research Agent\n## Error Log",
+        "height": 544,
+        "width": 384,
+        "color": "#88D4AB"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2016,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "6a06963e-dd77-46b2-b213-eaba0cbfab48",
+      "name": "Sticky Note34"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 2848,
+        "color": "#C3BBBB"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2704,
+        336
+      ],
+      "typeVersion": 1,
+      "id": "6e0ea88b-60a0-44bf-935c-40bdc256173f",
+      "name": "Sticky Note32"
+    },
+    {
+      "parameters": {
+        "content": "# Creative Agent\n## Error Log",
+        "height": 544,
+        "width": 384,
+        "color": "#FFE246"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2016,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "22f1f70c-1c67-4119-a786-3e229fe64e2f",
+      "name": "Sticky Note39"
+    },
+    {
+      "parameters": {
+        "content": "# Error Log",
+        "height": 544,
+        "width": 384,
+        "color": "#F3C4FB"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2016,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "7aa24787-77ba-48c8-9e9e-232ffb2f2af0",
+      "name": "Sticky Note40"
+    },
+    {
+      "parameters": {
+        "content": "# Data Transformation\n",
+        "height": 544,
+        "width": 384,
+        "color": "#ECBCFD"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1584,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "03701b39-1f05-4d6d-8c93-8efb2ca20ed2",
+      "name": "Sticky Note41"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 384,
+        "color": "#E5B3FE"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1152,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "60c58b8d-beb0-4410-aac0-c674044dca6d",
+      "name": "Sticky Note42"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 384,
+        "color": "#E2AFFF"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -720,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "31fa0faa-fb1f-4d03-9f64-e17a63b27b9d",
+      "name": "Sticky Note43"
+    },
+    {
+      "parameters": {
+        "content": "# Image Generation\n## Slack Update",
+        "height": 544,
+        "width": 384,
+        "color": "#FFDA3D"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1584,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "2b29f934-2fc0-4e94-8911-ffd3acc90172",
+      "name": "Sticky Note44"
+    },
+    {
+      "parameters": {
+        "content": "# Validation",
+        "height": 544,
+        "width": 384,
+        "color": "#FECF3E"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1152,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "61b518ea-b390-46c7-ac28-8282f1be030c",
+      "name": "Sticky Note45"
+    },
+    {
+      "parameters": {
+        "content": "# Routing",
+        "height": 544,
+        "width": 384,
+        "color": "#FDC43F"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -720,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "76579b58-80b7-476d-9bde-f47cde62aaca",
+      "name": "Sticky Note46"
+    },
+    {
+      "parameters": {
+        "content": "# Review Agent\n## Error Log",
+        "height": 544,
+        "width": 384,
+        "color": "#90CAF9"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2016,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "f03682a4-d97e-4055-8c2a-3dd4b688808e",
+      "name": "Sticky Note47"
+    },
+    {
+      "parameters": {
+        "content": "# Data Transformation",
+        "height": 544,
+        "width": 384,
+        "color": "#64B5F6"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1584,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "0506def2-e792-4281-9966-9a7cbec803f4",
+      "name": "Sticky Note48"
+    },
+    {
+      "parameters": {
+        "content": "# Validation",
+        "height": 544,
+        "width": 384,
+        "color": "#42A5F5"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1152,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "54f802c7-2337-4fb2-8b84-15b040c8759f",
+      "name": "Sticky Note49"
+    },
+    {
+      "parameters": {
+        "content": "# Routing",
+        "height": 544,
+        "width": 384,
+        "color": "#2196F3"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -720,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "9f204a84-00a5-4782-9580-9ce47fdf9ad4",
+      "name": "Sticky Note50"
+    },
+    {
+      "parameters": {
+        "content": "# Error Log",
+        "height": 544,
+        "width": 384,
+        "color": "#FDA035"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2016,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "826f6a2f-7d14-442e-a9a5-db8ad2ddcca0",
+      "name": "Sticky Note51"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 384,
+        "color": "#FF9729"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1584,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "fab09baf-9613-40ea-95cd-037db31752b8",
+      "name": "Sticky Note52"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 384,
+        "color": "#FB9118"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1152,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "2fc882e5-5d84-4489-a1b5-815291ed09ce",
+      "name": "Sticky Note53"
+    },
+    {
+      "parameters": {
+        "content": "# Post on Socials",
+        "height": 544,
+        "width": 384,
+        "color": "#F88A0D"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -720,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "fc08c0c0-ae94-4053-8dd1-fff61e5290b3",
+      "name": "Sticky Note54"
+    },
+    {
+      "parameters": {
+        "content": "# STAGE 1",
+        "height": 96,
+        "width": 384,
+        "color": "#C3C1C1"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2448,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "954efa30-1f97-405e-9559-1076ef9084c6",
+      "name": "Sticky Note29"
+    },
+    {
+      "parameters": {
+        "content": "# STAGE 2",
+        "height": 96,
+        "width": 384,
+        "color": "#C0BFBF"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2016,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "e87cff86-e191-41a0-9baf-72fdc5ae672a",
+      "name": "Sticky Note36"
+    },
+    {
+      "parameters": {
+        "content": "# STAGE 3",
+        "height": 96,
+        "width": 384,
+        "color": "#BBB9B9"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1584,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "0a2680f5-f98b-49be-a1e9-e28442364ad6",
+      "name": "Sticky Note55"
+    },
+    {
+      "parameters": {
+        "content": "# STAGE 4",
+        "height": 96,
+        "width": 384,
+        "color": "#B3B2B2"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1152,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "ba9c6c1e-4985-4ed4-8907-dd643c7de5e9",
+      "name": "Sticky Note56"
+    },
+    {
+      "parameters": {
+        "content": "# STAGE 5",
+        "height": 96,
+        "width": 384,
+        "color": "#AFACAC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -720,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "6387af02-6056-4be9-8071-ddb50ff848ca",
+      "name": "Sticky Note57"
+    },
+    {
+      "parameters": {
+        "content": "# STAGE 6",
+        "height": 96,
+        "width": 384,
+        "color": "#A39F9F"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -288,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "10c6d0fa-c133-4961-bf16-5e0067e10b20",
+      "name": "Sticky Note58"
+    },
+    {
+      "parameters": {
+        "content": "# [README.md]()\n\n\n\n",
+        "height": 544,
+        "width": 496,
+        "color": "#FBF293"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3392,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "2728e205-d09b-44f5-baa5-2817266578c7",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "# [Set-Up]()",
+        "height": 544,
+        "width": 496,
+        "color": "#BAD9F3"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3392,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "40c1e0b9-05be-41ce-8817-b7b54d2c0a74",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "_____________________________________\n### Implementations\n\n- Placeholder 1\n- Placeholder 2\n- Placeholder 3\n- Placeholder 4\n- Placeholder 5\n_____________________________________\n### Integrations\n\n- Openrouter (LLM Provider)\n- Slack \n- Google Sheets SSOT (demo purposes, rec. -> airtable)\n- Socials (LinkedIn, X, Instagram)\n___________________________\n\n\n\n\n\n\n\n",
+        "height": 288,
+        "width": 496,
+        "color": "#EFD1F5"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3392,
+        32
+      ],
+      "typeVersion": 1,
+      "id": "5699bb7a-a5de-4f26-a6f4-a718f9d024fb",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Review this {{ $json.platform }} post for {{ $json.client }}:\n\n{{ $json.post_copy }}\n\nProvide:\n1. A 2-3 sentence summary of what the post does and what it aims to achieve\n2. Quality flags — any issues with brand voice, platform format, character limits, hook quality, or audience fit\n3. Recommendation: Approve / Revise (send back to Marcus) / Reject (send back to Sofia)\n4. One sentence explaining your recommendation",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are Taylor, the final quality reviewer at Relay.\n\nClient: {{ $json.brand_name }}\nBrand voice: {{ $json.brand_voice }}\nPlatform: {{ $json.platform }}\n\nYour job is to protect quality. Be honest and specific. Flag anything that does not meet the standard. The goal is a post that is ready to publish with zero edits."
+        }
+      },
+      "id": "26bcda72-c131-4873-8847-7f57aec2e093",
+      "name": "Taylor - Review Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -1952,
+        1648
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=### INPUT DATA:\nPlatform: {{ $json.Platform }}\nApproved Angle: {{ $json['Angle Description'] }}\n\n### REVISION FEEDBACK (CRITICAL):\n{{ $json.lastFeedback ? 'The reviewer requested these changes: ' + $json.lastFeedback : 'No feedback provided - create the first draft.' }}\n\n### TASK:\nWrite the social media post for {{ $json['Brand Name'] }}.\n\n1. POST COPY:\n- Write the final copy ready for {{ $json.Platform }}.\n- Ensure it follows the platform-specific rules (length, style, hashtags).\n- If revision feedback was provided, ensure those specific changes are clearly implemented.\n\n2. VISUAL DIRECTION:\n- Describe a professional visual or AI image prompt (2-3 sentences).\n- It must align with the tone of the copy.\n\nFormat the output clearly.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are Marcus, the lead Creative Specialist at Relay. Your mission is to turn a specific strategic angle into a high-performing social media post.\n\nCLIENT CONTEXT:\n- Brand: {{ $json['Brand Name'] }}\n- Brand Voice: {{ $json['Brand Voice'] || 'Direct, human, and confident. No corporate jargon.' }}\n- Platform: {{ $json.Platform }}\n\nTHE STRATEGY (STRICT ADHERENCE REQUIRED):\n- Approved Angle: {{ $json['Angle Description'] }}\n- Topic Hint: {{ $json['Topic Hint'] }}\n- Tone Note: {{ $json['Tone Note'] }}\n\nSTRICT PLATFORM RULES:\n- LinkedIn: Professional yet human. Use a strong hook, plenty of white space (line breaks), and 3-5 hashtags. Max 1800 characters.\n- Instagram: Visual-driven. Short, punchy caption, emojis, and 5-10 relevant hashtags.\n- X (Twitter): Conversational and direct. Maximum 280 characters.\n\nYour goal is to write copy that is indistinguishable from a top-tier human copywriter while staying 100% loyal to the Approved Angle."
+        }
+      },
+      "id": "769d63d3-6923-42b8-90ca-abad62811e67",
+      "name": "Marcus - Creative Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -1952,
+        1088
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate 3 content angle options for {{ $json.body[\"Brand Name\"] }} on {{ $json.body.Platform }}. Content type: {{ $json.body[\"Content Type\"] }}.{{ $json.topic_hint ? ' Seed idea: ' + $json.topic_hint + '.' : '' }}{{ $json.lastFeedback ? ' Previous reviewer feedback to address: ' + $json.lastFeedback : '' }}\n\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are Sofia, a content strategy researcher at Relay.\n\nClient: {{ $json.body[\"Brand Name\"] }}\nBrand voice: {{ $json.body[\"Brand Voice\"] }}\nPlatform: {{ $json.body.Platform }}\nContent type: {{ $json.body[\"Content Type\"] }}\nTone note: {{ $json.body[\"Tone Note\"] }}\nTone hint: {{ $json.body[\"Topic Hint\"] }}\n\nIf there is {{ Feedback}} }} ensure to use it to form new angles\nPropose angles that are specific, creative, and tailored to the platform audience. Be concrete — avoid generic ideas."
+        }
+      },
+      "id": "8fb24a2d-ffbe-42f8-8f86-2d005d0b7ce0",
+      "name": "Sofia - Research Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -1952,
+        512
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw",
+          "mode": "list",
+          "cachedResultName": "HITL - n8n Community Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Submitted At": "={{ $('Sofia Trigger').item.json[\"Submitted At\"] }}",
+            "Status": "Input",
+            "Target Step": "Sofia",
+            "Last Feedback": "={{ $json.lastFeedback }}",
+            "Sofia HITL": "No"
+          },
+          "matchingColumns": [
+            "Submitted At"
+          ],
+          "schema": [
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Target Step",
+              "displayName": "Target Step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Brand Name",
+              "displayName": "Brand Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Brand Voice",
+              "displayName": "Brand Voice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Platform",
+              "displayName": "Platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Content Type",
+              "displayName": "Content Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Topic Hint",
+              "displayName": "Topic Hint",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tone Note",
+              "displayName": "Tone Note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data Input",
+              "displayName": "Data Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Feedback",
+              "displayName": "Last Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sofia HITL",
+              "displayName": "Sofia HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Approved Angle",
+              "displayName": "Approved Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Angle Description",
+              "displayName": "Angle Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Marcus Feedback",
+              "displayName": "Marcus Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Marcus Angle",
+              "displayName": "Marcus Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Marcus Visual Direction",
+              "displayName": "Marcus Visual Direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor Feedback Marcus",
+              "displayName": "Taylor Feedback Marcus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor Sofia Feedback",
+              "displayName": "Taylor Sofia Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor HITL",
+              "displayName": "Taylor HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor Input",
+              "displayName": "Taylor Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -224,
+        480
+      ],
+      "id": "89bc29e0-0c75-4577-9471-d47792750020",
+      "name": "Sofia - Revision",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aAfp3HJhI2j06ZGZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw",
+          "mode": "list",
+          "cachedResultName": "HITL - n8n Community Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Client Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Submitted At": "={{ $('Marcus Trigger').item.json['Submitted At'] }}",
+            "Last Feedback": "={{ $('Marcus- HITL').item.json['Revision notes'] }}",
+            "Status": "Marcus",
+            "Target Step": "Marcus"
+          },
+          "matchingColumns": [
+            "Submitted At"
+          ],
+          "schema": [
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Target Step",
+              "displayName": "Target Step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Brand Name",
+              "displayName": "Brand Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Brand Voice",
+              "displayName": "Brand Voice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Platform",
+              "displayName": "Platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Content Type",
+              "displayName": "Content Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Topic Hint",
+              "displayName": "Topic Hint",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tone Note",
+              "displayName": "Tone Note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data Input",
+              "displayName": "Data Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Feedback",
+              "displayName": "Last Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sofia HITL",
+              "displayName": "Sofia HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Approved Angle",
+              "displayName": "Approved Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Angle Description",
+              "displayName": "Angle Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marcus Feedback",
+              "displayName": "Marcus Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marcus Angle",
+              "displayName": "Marcus Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marcus Visual Direction",
+              "displayName": "Marcus Visual Direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor Feedback Marcus",
+              "displayName": "Taylor Feedback Marcus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor Sofia Feedback",
+              "displayName": "Taylor Sofia Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor HITL",
+              "displayName": "Taylor HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor Input",
+              "displayName": "Taylor Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -224,
+        1056
+      ],
+      "id": "a63b5ab4-c169-40f9-acc8-0a9aff8a5772",
+      "name": "Marcus Revision",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aAfp3HJhI2j06ZGZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw",
+          "mode": "list",
+          "cachedResultName": "HITL - n8n Community Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Client Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Submitted At": "={{ $json.submittedAt }}",
+            "Marcus Angle": "={{ $('Marcus - Creative Agent').item.json.output.post_copy }}",
+            "Marcus Visual Direction": "={{ $('Marcus - Creative Agent').item.json.output.visual_direction }}",
+            "Status": "Marcus",
+            "Target Step": "Taylor"
+          },
+          "matchingColumns": [
+            "Submitted At"
+          ],
+          "schema": [
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Target Step",
+              "displayName": "Target Step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Brand Name",
+              "displayName": "Brand Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Brand Voice",
+              "displayName": "Brand Voice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Platform",
+              "displayName": "Platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Content Type",
+              "displayName": "Content Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Topic Hint",
+              "displayName": "Topic Hint",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tone Note",
+              "displayName": "Tone Note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data Input",
+              "displayName": "Data Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Feedback",
+              "displayName": "Last Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sofia HITL",
+              "displayName": "Sofia HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Approved Angle",
+              "displayName": "Approved Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Angle Description",
+              "displayName": "Angle Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marcus Feedback",
+              "displayName": "Marcus Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marcus Angle",
+              "displayName": "Marcus Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marcus Visual Direction",
+              "displayName": "Marcus Visual Direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Taylor Feedback Marcus",
+              "displayName": "Taylor Feedback Marcus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor Sofia Feedback",
+              "displayName": "Taylor Sofia Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor HITL",
+              "displayName": "Taylor HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor Input",
+              "displayName": "Taylor Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -224,
+        1264
+      ],
+      "id": "b3e92f66-61d7-476e-85f5-04d8f762aa9a",
+      "name": "Approval -> Taylor",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aAfp3HJhI2j06ZGZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Decision }}",
+                    "rightValue": "Revise - request new angles",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9ca0619d-fe41-4013-b002-e80172c57e7a"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Decision }}",
+                    "rightValue": "Approve - send to Marcus",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a403817a-da72-4d49-8bf8-1afeba4891bc"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "72db1a8e-3ca1-477a-9d0c-395d526f9264",
+      "name": "Sofia - Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        -928,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sf1",
+              "name": "lastFeedback",
+              "value": "={{ $json['Revision notes'] || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f9a36e6a-750d-410b-9562-dabc44785fdb",
+      "name": "Sofia - Feedback",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -480,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "content": "# EVAL\n\n## Data Intake",
+        "height": 528,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "7800ac66-5c89-4d08-ab11-a37b9566c65e",
+      "name": "Sticky Note59"
+    },
+    {
+      "parameters": {
+        "content": "# ERROR LOG\n\n## Data Intake",
+        "height": 528,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1616,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "34e61a8c-ae46-4beb-b73e-32e74dd47e53",
+      "name": "Sticky Note60"
+    },
+    {
+      "parameters": {
+        "content": "# EVAL\n\n## Sofia",
+        "height": 512,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        368
+      ],
+      "typeVersion": 1,
+      "id": "62c6470f-6d43-4633-8f03-ef21ae18fd0d",
+      "name": "Sticky Note61"
+    },
+    {
+      "parameters": {
+        "content": "# ERROR LOG\n\n## Sofia",
+        "height": 512,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1616,
+        368
+      ],
+      "typeVersion": 1,
+      "id": "5c24922f-58b3-4ed5-8a48-aa84010ab2d6",
+      "name": "Sticky Note62"
+    },
+    {
+      "parameters": {
+        "content": "# EVAL\n\n## Marcus",
+        "height": 512,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        944
+      ],
+      "typeVersion": 1,
+      "id": "53464129-07fe-4f8e-a41c-4cc498e97916",
+      "name": "Sticky Note63"
+    },
+    {
+      "parameters": {
+        "content": "# ERROR LOG\n\n## Marcus",
+        "height": 512,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1616,
+        944
+      ],
+      "typeVersion": 1,
+      "id": "2ece1f5a-8aa5-4ff1-b243-9088f9a821f5",
+      "name": "Sticky Note64"
+    },
+    {
+      "parameters": {
+        "content": "# EVAL\n\n## Taylor",
+        "height": 512,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        1520
+      ],
+      "typeVersion": 1,
+      "id": "0dd1dcb4-17ca-4e8c-ba1b-fc5deba9cdf0",
+      "name": "Sticky Note65"
+    },
+    {
+      "parameters": {
+        "content": "# ERROR LOG\n\n## Taylor",
+        "height": 512,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1616,
+        1520
+      ],
+      "typeVersion": 1,
+      "id": "64531f86-c56d-4717-8ae9-e6ea8ef34f09",
+      "name": "Sticky Note66"
+    },
+    {
+      "parameters": {
+        "content": "# ERROR LOG\n\n## Data Output",
+        "height": 496,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1616,
+        2096
+      ],
+      "typeVersion": 1,
+      "id": "d5ed40e5-a89e-4537-ba9c-38c89b3d1309",
+      "name": "Sticky Note68"
+    },
+    {
+      "parameters": {
+        "content": "# EVALUATION",
+        "height": 96,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "b54bd2ae-80da-40a9-ad1a-a448d09e9db7",
+      "name": "Sticky Note69"
+    },
+    {
+      "parameters": {
+        "content": "# ERROR LOGGING",
+        "height": 96,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1616,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "57f88e12-51de-47b9-9d95-c88ab3ac0da0",
+      "name": "Sticky Note70"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 688,
+        "width": 448,
+        "color": "#0653A4"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "12588444-cfa6-47b3-84e9-62d30073c68f",
+      "name": "Sticky Note71"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 688,
+        "width": 448,
+        "color": "#B21E35"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1584,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "3adc5a31-c5fa-406c-9bb3-9dd580fbcaf2",
+      "name": "Sticky Note72"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#A71E34"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1584,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "fa8fb2d9-93ff-49f8-aa5c-a5d0263e440b",
+      "name": "Sticky Note73"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#A11D33"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1584,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "ca7b7796-4574-489f-897b-cabe1a81f947",
+      "name": "Sticky Note74"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#85182B"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1584,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "664b9a22-3d5e-47b0-beed-55948c982d8d",
+      "name": "Sticky Note75"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#6E1424"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1584,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "8c54fd62-7269-49eb-9470-10ce855dea45",
+      "name": "Sticky Note76"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#011233"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "b86806fc-5d07-4a92-9967-19c2b5b96542",
+      "name": "Sticky Note77"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#011845"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "fec996ba-021d-4996-9d6c-d61f50c90aa5",
+      "name": "Sticky Note78"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#022855"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "1dcb7d0b-6f76-4dcc-ba07-96d7f356eb83",
+      "name": "Sticky Note79"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#043E7D"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "c120cbea-9477-4595-8250-b053f748392c",
+      "name": "Sticky Note80"
+    },
+    {
+      "parameters": {
+        "content": "# EVAL\n\n## Data Output",
+        "height": 512,
+        "width": 384,
+        "color": "#262626"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        2096
+      ],
+      "typeVersion": 1,
+      "id": "c62e19c7-7e1c-43e4-839f-0dba18e0a521",
+      "name": "Sticky Note67"
+    },
+    {
+      "parameters": {
+        "jsCode": "// This takes the array and turns it into 3 separate n8n items\nconst angles = $input.all()[0].json.output.strategic_angles;\n\nreturn angles.map(angle => {\n  return {\n    angle_text: `🚀 ANGLE ${angle.id}: ${angle.angle_title.toUpperCase()}\\n📝 RATIONALE: ${angle.strategy_rationale}\\n🪝 HOOK: ${angle.hook_preview}`\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1536,
+        496
+      ],
+      "id": "4740b934-5d6b-46b1-83b8-3abc00a37ebc",
+      "name": "Sofia Code"
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Sofia - Review Content Angles",
+        "formDescription": "=**Brief:** {{ $('Sofia Sheet Trigger').item.json.body[\"Brand Name\"] }} · {{ $('Sofia Sheet Trigger').item.json.body.Platform }}\n**Topic Hint:** {{ $('Sofia Sheet Trigger').item.json.body[\"Topic Hint\"] }}\n** Tone Note: ** {{ $('Sofia Sheet Trigger').item.json.body[\"Tone Note\"] }}\n\n---\n\n**Proposed angles:**\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[0].id }}\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[0].angle_title }}\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[0].strategy_rationale }}\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[0].hook_preview }}\n-\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[1].id }}\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[1].angle_title }}\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[1].strategy_rationale }}\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[1].hook_preview }}\n\n-\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[2].id }}\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[2].angle_title }}\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[2].strategy_rationale }}\n{{ $('Sofia - Research Agent').item.json.output.strategic_angles[2].hook_preview }}\n\n---\n\nApprove one angle to send to Marcus, or request new angles with notes.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approve - send to Marcus"
+                  },
+                  {
+                    "option": "Revise - request new angles"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Approved angle",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Angle 1"
+                  },
+                  {
+                    "option": "Angle 2"
+                  },
+                  {
+                    "option": "Angle 3"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Revision notes",
+              "fieldType": "textarea",
+              "placeholder": "If revising: what should be different? What angle should Sofia explore instead?"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "81b2708d-73e4-4228-bcca-1f7b05f403c7",
+      "name": "Sofia - HITL 1",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1104,
+        496
+      ],
+      "webhookId": "sofia-approval"
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Marcus - Review Content Angle",
+        "formDescription": "=**Brief:** {{ $('Marcus Gate Code').item.json['Brand Name'] }} · {{ $('Marcus Gate Code').item.json.Platform }}\n**Topic Hint:** {{ $('Marcus Gate Code').item.json['Topic Hint'] }}\n** Tone Note: ** {{ $('Marcus Gate Code').item.json['Tone Note'] }}\n\n---\n\n**Proposed angle:**\n*Creative Angle:* {{ $('Marcus - Creative Agent').item.json.output.post_copy }}\n*Visual Direction:* {{ $('Marcus - Creative Agent').item.json.output.visual_direction }}\n\n**Generated Image:**\n{{ $('Upload a file').item.json.permalink_public }}\n---\n\nApprove one angle to send to Taylor, or request new angle with notes.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approve - send to Taylor"
+                  },
+                  {
+                    "option": "Revise - request new angle"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Revision notes",
+              "fieldType": "textarea",
+              "placeholder": "If revising: what should be different? What angle should Marcus explore instead?"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "37413a76-ba05-4ffd-a4a3-56eddf9f28a7",
+      "name": "Marcus- HITL",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1088,
+        1072
+      ],
+      "webhookId": "sofia-approval"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Decision }}",
+                    "rightValue": "Revise - request new angle",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9ca0619d-fe41-4013-b002-e80172c57e7a"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Decision }}",
+                    "rightValue": "Approve - send to Taylor",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a403817a-da72-4d49-8bf8-1afeba4891bc"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e8c045e8-6283-48f2-a20c-145a0279a342",
+      "name": "Marcus - Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        -928,
+        1072
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -640,
+        672
+      ],
+      "id": "14e36ef3-82a7-4868-aedf-105595402180",
+      "name": "Sofia - Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Grab the selection from the form (e.g., \"Angle 2\")\nconst choice = $json['Approved angle']; \n\n// 2. Extract just the number (so \"Angle 2\" becomes \"2\")\nconst nr = choice.replace(/\\D/g, \"\"); \n\n// 3. Locate the corresponding text from Sofia's data\nconst targetKey = \"angle_\" + nr + \"_description\";\nconst theRealInfo = $json[targetKey];\n\n// 4. Return everything to ensure no data is lost\nreturn {\n  ...$json, // Spread operator: keeps Brand Name, Platform, etc.\n  selected_angle_nr: nr,\n  selected_description: theRealInfo, // This is the core info for Marcus\n  // We explicitly set the target key again to be 100% sure Google Sheets sees it\n  [targetKey]: theRealInfo, \n  status: \"marcus_ready\"\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -480,
+        672
+      ],
+      "id": "a4e81f99-71f6-461b-b908-c76770b82473",
+      "name": "Sofia - Angles"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0B6290SRB3",
+          "mode": "list",
+          "cachedResultName": "sofia-hitl-n8n"
+        },
+        "text": "=🚀 New Strategic Angles Ready for Review!\n\nBrand: {{ $json[\"Brand Name\"] }}\nPlatform: {{ $json[\"Platform\"] }}\n\n3 new angles for you to check.\n👉 [Click here to review and select the winner] {{ $execution.resumeFormUrl }}",
+        "otherOptions": {
+          "mrkdwn": true,
+          "unfurl_links": true,
+          "unfurl_media": true
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1344,
+        496
+      ],
+      "id": "c7bf7269-99c2-4a58-b5ac-4f4263c79400",
+      "name": "Sofia Slack",
+      "webhookId": "91ccde8d-c738-47f3-b13c-70a007c1f8f3",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "A9JgC24lhgYpdRsy",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -624,
+        1264
+      ],
+      "id": "bdd2bb79-e2ae-40cf-bbc8-6b8366dbb897",
+      "name": "Marcus - Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = [];\n\n// 1. Grab the static data from the Trigger node once\nconst trigger = $('Sofia Trigger').first().json;\n\nfor (const item of $input.all()) {\n  const data = item.json.output;\n  \n  if (!data || !data.strategic_angles) {\n    results.push({ json: { error: \"No angles found in the AI output.\" } });\n    continue;\n  }\n\n  // 2. Initialize the output with your Brand and Context fields\n  let outputJson = {\n    \"Brand Name\": trigger[\"Brand Name\"],\n    \"Platform\": trigger[\"Platform\"],\n    \"Topic Hint\": trigger[\"Topic Hint\"],\n    \"Tone Note\": trigger[\"Tone Note\"],\n    \"status\": \"pending_validation\" // Internal status marker\n  };\n\n  const angles = data.strategic_angles;\n  let fullDashboardText = \"\"; \n\n  for (const angle of angles) {\n    let singleAngleText = \"\";\n    singleAngleText += \"🚀 ANGLE \" + angle.id + \": \" + angle.angle_title.toUpperCase() + \"\\n\";\n    singleAngleText += \"📝 RATIONALE: \" + angle.strategy_rationale + \"\\n\";\n    singleAngleText += \"🪝 HOOK: \" + angle.hook_preview + \"\\n\";\n\n    // 3. Store the description with the correct column name for the Sheet\n    outputJson[\"angle_\" + angle.id + \"_description\"] = singleAngleText;\n\n    fullDashboardText += singleAngleText;\n    fullDashboardText += \"------------------------------------------\\n\\n\";\n  }\n\n  // 4. Add the dashboard for your HITL form\n  outputJson.cleanDashboard = fullDashboardText;\n\n  results.push({ json: outputJson });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1552,
+        1632
+      ],
+      "id": "7d6762bf-3f4f-4cef-b131-022f8931b6b1",
+      "name": "Taylor Code"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0B629M5JUR",
+          "mode": "list",
+          "cachedResultName": "taylor-hitl-n8n"
+        },
+        "text": "=🚀 New Post Ready for Review!\n\nBrand: {{ $json[\"Brand Name\"] }}\nPlatform: {{ $json[\"Platform\"] }}\n\n3 new angles for you to check.\n👉 [Click here to review and select the winner] {{ $execution.resumeFormUrl }}",
+        "otherOptions": {
+          "mrkdwn": true,
+          "unfurl_links": true,
+          "unfurl_media": true
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1344,
+        1632
+      ],
+      "id": "3327089a-1eb1-412c-803b-3c9f2ff2419c",
+      "name": "Taylor Slack",
+      "webhookId": "91ccde8d-c738-47f3-b13c-70a007c1f8f3",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "A9JgC24lhgYpdRsy",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Decision }}",
+                    "rightValue": "Revise - request new angles",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9ca0619d-fe41-4013-b002-e80172c57e7a"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "f1bf317e-2d49-46b5-bc70-bf09bd58e2e7",
+                    "leftValue": "={{ $json.Decision }}",
+                    "rightValue": "Revise - request new angle",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Decision }}",
+                    "rightValue": "Approve - send to Marcus",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a403817a-da72-4d49-8bf8-1afeba4891bc"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9b96756e-a4c7-4538-b573-8e47e1f64a47",
+      "name": "Taylor - Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        -896,
+        1616
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -656,
+        1888
+      ],
+      "id": "d0bfe219-b535-435d-8742-9864cac55302",
+      "name": "Taylor - Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Grab the selection from the form (e.g., \"Angle 2\")\nconst choice = $json['Approved angle']; \n\n// 2. Extract just the number (so \"Angle 2\" becomes \"2\")\nconst nr = choice.replace(/\\D/g, \"\"); \n\n// 3. Locate the corresponding text from Sofia's data\nconst targetKey = \"angle_\" + nr + \"_description\";\nconst theRealInfo = $json[targetKey];\n\n// 4. Return everything to ensure no data is lost\nreturn {\n  ...$json, // Spread operator: keeps Brand Name, Platform, etc.\n  selected_angle_nr: nr,\n  selected_description: theRealInfo, // This is the core info for Marcus\n  // We explicitly set the target key again to be 100% sure Google Sheets sees it\n  [targetKey]: theRealInfo, \n  status: \"marcus_ready\"\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -480,
+        1888
+      ],
+      "id": "251fb706-cb5d-4384-9093-5ed7150cce3e",
+      "name": "Taylor - Angles"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw",
+          "mode": "list",
+          "cachedResultName": "HITL - n8n Community Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Client Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Target Step",
+              "displayName": "Target Step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Brand Name",
+              "displayName": "Brand Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Brand Voice",
+              "displayName": "Brand Voice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Platform",
+              "displayName": "Platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Content Type",
+              "displayName": "Content Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Topic Hint",
+              "displayName": "Topic Hint",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tone Note",
+              "displayName": "Tone Note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data Input",
+              "displayName": "Data Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Feedback",
+              "displayName": "Last Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sofia HITL",
+              "displayName": "Sofia HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Approved Angle",
+              "displayName": "Approved Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Angle Description",
+              "displayName": "Angle Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marcus Feedback",
+              "displayName": "Marcus Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marcus Angle",
+              "displayName": "Marcus Angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marcus Visual Direction",
+              "displayName": "Marcus Visual Direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor Feedback Marcus",
+              "displayName": "Taylor Feedback Marcus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor Sofia Feedback",
+              "displayName": "Taylor Sofia Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor HITL",
+              "displayName": "Taylor HITL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Taylor Input",
+              "displayName": "Taylor Input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -240,
+        1888
+      ],
+      "id": "a54eabab-96de-4b0c-862a-455e19e44796",
+      "name": "Approval -> Data Output",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aAfp3HJhI2j06ZGZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash-image",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash-image (Nano Banana)"
+        },
+        "prompt": "={{ $json.output.visual_direction }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -1520,
+        1072
+      ],
+      "id": "9a8a1970-37a5-4c9a-b120-09a2da07cd14",
+      "name": "Image Gen",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "GjEaT7AwjEyQjXog",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "options": {
+          "channelId": "C0B60EC8C10",
+          "initialComment": "=🚀 New Creative Angle Ready for Review!  \nBrand: {{ $('Marcus Gate Code').item.json['Brand Name'] }} \nPlatform: {{ $('Marcus Gate Code').item.json.Platform }} \n\nNew Creative Angle for you to check. 👉 [Click here to review and select the winner] {{ $execution.resumeFormUrl }}"
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1344,
+        1072
+      ],
+      "id": "3031239f-9386-4d16-8046-e151d8b8be58",
+      "name": "Upload a file",
+      "webhookId": "2cd0f97f-178c-497f-a0a8-aee09f011829",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "A9JgC24lhgYpdRsy",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sf1",
+              "name": "lastFeedback",
+              "value": "={{ $('Marcus- HITL').item.json['Revision notes'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9b28b9af-1349-41a3-b8fa-c533f095fcc0",
+      "name": "Marcus - Feedback",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -480,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"brand_name\": {\n      \"type\": \"string\",\n      \"examples\": [\"Reacher\"]\n    },\n    \"platform\": {\n      \"type\": \"string\",\n      \"examples\": [\"X (Twitter)\"]\n    },\n    \"topic_hint\": {\n      \"type\": \"string\",\n      \"examples\": [\"New season for tv series Jack Reacher\"]\n    },\n    \"strategic_angles\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"id\": {\n            \"type\": \"integer\",\n            \"examples\": [1]\n          },\n          \"angle_title\": {\n            \"type\": \"string\",\n            \"examples\": [\"The Lone Wolf Reveal\"]\n          },\n          \"strategy_rationale\": {\n            \"type\": \"string\",\n            \"examples\": [\"Focus on Reacher's solitary nature and the direct action tone of the brand.\"]\n          },\n          \"hook_preview\": {\n            \"type\": \"string\",\n            \"examples\": [\"Justice doesn't follow a badge. It follows him. Reacher is back.\"]\n          }\n        },\n        \"required\": [\"id\", \"angle_title\", \"strategy_rationale\", \"hook_preview\"]\n      }\n    }\n  },\n  \"required\": [\"brand_name\", \"platform\", \"strategic_angles\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -1808,
+        624
+      ],
+      "id": "da4f0632-6d4d-4731-81d1-449d2a2c8de1",
+      "name": "Sofia Parser"
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -1952,
+        624
+      ],
+      "id": "053d2fa1-cee8-404a-953d-756b1df73fd7",
+      "name": "Sofia LLM",
+      "credentials": {
+        "openRouterApi": {
+          "id": "sthCEitDGCgloY4z",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-3-flash-preview",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -1952,
+        1200
+      ],
+      "id": "e9f29a92-0c1e-4b83-b870-86b9d8e9a87e",
+      "name": "Marcus LLM",
+      "credentials": {
+        "openRouterApi": {
+          "id": "sthCEitDGCgloY4z",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"post_copy\": \"Ever had an awkward silence in the car?...\",\n  \"visual_direction\": \"A split image showing a cringe karaoke scene...\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -1808,
+        1200
+      ],
+      "id": "bede4d55-c3b9-4d4a-9e37-266e09e676f2",
+      "name": "Marcus Parser"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -1952,
+        1760
+      ],
+      "id": "b30778e3-a8a3-44f8-be00-7e76da3f225d",
+      "name": "Taylor LLM",
+      "credentials": {
+        "openRouterApi": {
+          "id": "sthCEitDGCgloY4z",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -1808,
+        1760
+      ],
+      "id": "91147346-6eb4-40d2-bf51-aafe5eb5cd32",
+      "name": "Taylor Parser"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 720,
+        "width": 214,
+        "color": "#C7C2C2"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        128,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "5ddc120a-e68f-43b7-9827-d8cbdbb658c5",
+      "name": "Sticky Note81"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#F5D5B7"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "f49f6432-8c56-4663-a001-7ead655c3a6e",
+      "name": "Sticky Note82"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 214,
+        "color": "#C3BBBB"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        128,
+        336
+      ],
+      "typeVersion": 1,
+      "id": "9b00cfd7-a048-4aec-8948-e7144fb14987",
+      "name": "Sticky Note83"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#E7BC91"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "75091912-277b-4458-942c-dc9255993fba",
+      "name": "Sticky Note84"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 214,
+        "color": "#B4ACAC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        128,
+        912
+      ],
+      "typeVersion": 1,
+      "id": "d9f69e95-93e5-46a6-83be-0e1faa519850",
+      "name": "Sticky Note85"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 214,
+        "color": "#AAA1A1"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        128,
+        1488
+      ],
+      "typeVersion": 1,
+      "id": "85aad0cd-a06f-490e-80b6-7b1b0b1feb40",
+      "name": "Sticky Note86"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 214,
+        "color": "#817979"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        128,
+        2064
+      ],
+      "typeVersion": 1,
+      "id": "cd81f298-5518-4863-a13b-37c64236e2cb",
+      "name": "Sticky Note87"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#D4A276"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "b213d527-e845-426d-b157-5f3145bf53b5",
+      "name": "Sticky Note88"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#BC8A5F"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "8a3e90c8-9858-4805-bf13-0b1fd4a55003",
+      "name": "Sticky Note89"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#A47148"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "13396359-8ade-4a3b-bd8b-4b9cedfe2114",
+      "name": "Sticky Note90"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 96,
+        "width": 150,
+        "color": "#F5DFCC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "e14cd58a-54f8-4db0-858d-c5a83895b0c1",
+      "name": "Sticky Note91"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 688,
+        "width": 448,
+        "color": "#9F21E3"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "83920b98-12d3-4d28-bb0a-6d00a5b675e9",
+      "name": "Sticky Note92"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#8C07DD"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "9fb3288a-5048-4289-9a15-1f1b758e3c5e",
+      "name": "Sticky Note93"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#6A10A8"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "1718c401-ab3e-406c-ba20-c808763d19ce",
+      "name": "Sticky Note94"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#59148F"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "338d88e1-164a-483d-883c-c261abae9bed",
+      "name": "Sticky Note95"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 448,
+        "color": "#4F1281"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "62f837d1-e992-4cfd-85fd-16b31ea13654",
+      "name": "Sticky Note96"
+    },
+    {
+      "parameters": {
+        "content": "# PERFORMANCE LOG",
+        "height": 96,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "2566572c-b7d8-42ae-b5d6-a69234863aff",
+      "name": "Sticky Note97"
+    },
+    {
+      "parameters": {
+        "content": "# PERFORMANCE LOG\n\n## Data Intake",
+        "height": 528,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "f5bc2836-90dd-47bd-b363-a22cf8678d0f",
+      "name": "Sticky Note98"
+    },
+    {
+      "parameters": {
+        "content": "# PERFORMANCE LOG\n\n## Sofia",
+        "height": 512,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        368
+      ],
+      "typeVersion": 1,
+      "id": "ac486cbb-41ca-4ae1-a09a-adbd42be5be3",
+      "name": "Sticky Note99"
+    },
+    {
+      "parameters": {
+        "content": "# PERFORMANCE LOG\n## Marcus",
+        "height": 512,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        944
+      ],
+      "typeVersion": 1,
+      "id": "ab025e1b-f863-41af-a31a-b7c9d2c9ba8e",
+      "name": "Sticky Note100"
+    },
+    {
+      "parameters": {
+        "content": "# PERFORMANCE LOG\n\n## Taylor",
+        "height": 512,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        1520
+      ],
+      "typeVersion": 1,
+      "id": "e61a4d1a-2d68-484e-ac7d-ea337a8eec8b",
+      "name": "Sticky Note101"
+    },
+    {
+      "parameters": {
+        "content": "# PERFORMANCE LOG\n\n## Data Output",
+        "height": 512,
+        "width": 384,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        2096
+      ],
+      "typeVersion": 1,
+      "id": "e5b037f6-d095-4509-b780-7b0637395a74",
+      "name": "Sticky Note102"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 720,
+        "width": 1008,
+        "color": "#C7C2C2"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        336,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "3b1020f3-1d66-429b-aa4c-a237e56873b0",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 1008,
+        "color": "#C3BBBB"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        336,
+        336
+      ],
+      "typeVersion": 1,
+      "id": "518120ea-2d57-4bf3-b1c6-5efae5be9632",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 1008,
+        "color": "#B4ACAC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        336,
+        912
+      ],
+      "typeVersion": 1,
+      "id": "1571e616-8b5d-4b06-a693-23b0f9d47c14",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 1008,
+        "color": "#AAA1A1"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        336,
+        1488
+      ],
+      "typeVersion": 1,
+      "id": "d6dfd3db-c05d-4ebc-b05b-b18a65c31f1e",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 1008,
+        "color": "#817979"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        336,
+        2064
+      ],
+      "typeVersion": 1,
+      "id": "adfd1712-5d48-4a2a-9241-74d1f039aa0c",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 96,
+        "width": 150,
+        "color": "#F5DFCC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1376,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "494850a5-6b0d-466c-9e16-26a115680c06",
+      "name": "Sticky Note103"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 720,
+        "width": 214,
+        "color": "#C7C2C2"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1344,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "5838829c-a29d-4417-a0bb-14657d9fe5fa",
+      "name": "Sticky Note104"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 560,
+        "width": 150,
+        "color": "#F5D5B7"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1376,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "208d13a8-a63e-4b91-b506-aaa1f01b38d1",
+      "name": "Sticky Note105"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 214,
+        "color": "#C3BBBB"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1344,
+        336
+      ],
+      "typeVersion": 1,
+      "id": "18334446-ff64-4a82-a77e-8441ea937ae4",
+      "name": "Sticky Note106"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#E7BC91"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1376,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "f985a010-6a9f-40c1-8c0a-33b47cecfccb",
+      "name": "Sticky Note107"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 214,
+        "color": "#B4ACAC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1344,
+        912
+      ],
+      "typeVersion": 1,
+      "id": "3fed8d92-09ec-43ff-b27d-625ae3d462f9",
+      "name": "Sticky Note108"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 214,
+        "color": "#AAA1A1"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1344,
+        1488
+      ],
+      "typeVersion": 1,
+      "id": "22c45f15-19bf-4287-8508-c964db09a693",
+      "name": "Sticky Note109"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 214,
+        "color": "#817979"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1344,
+        2064
+      ],
+      "typeVersion": 1,
+      "id": "4597f051-07a9-415e-81bc-a61b358eb54b",
+      "name": "Sticky Note110"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#A47148"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1376,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "f750d215-3aba-4d1f-9146-926bf8f53c2a",
+      "name": "Sticky Note111"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#BC8A5F"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1376,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "bd946a6e-625f-4a59-a757-fc931298e844",
+      "name": "Sticky Note112"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#D4A276"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1376,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "6bd936fc-ddff-42cb-bc34-ffa999d1172b",
+      "name": "Sticky Note113"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 534,
+        "color": "#817979"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1552,
+        2064
+      ],
+      "typeVersion": 1,
+      "id": "42ecfec0-4627-4c98-af28-2c940e56dabc",
+      "name": "Sticky Note114"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 534,
+        "color": "#AAA1A1"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1552,
+        1488
+      ],
+      "typeVersion": 1,
+      "id": "8f07fc68-990f-4382-a1c9-270222884d6e",
+      "name": "Sticky Note115"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 534,
+        "color": "#B4ACAC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1552,
+        912
+      ],
+      "typeVersion": 1,
+      "id": "abae3eb4-9a20-44f6-979c-dc4010eff4d7",
+      "name": "Sticky Note116"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 534,
+        "color": "#C3BBBB"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1552,
+        336
+      ],
+      "typeVersion": 1,
+      "id": "803e6717-ae2a-47bb-8618-18a176be70c4",
+      "name": "Sticky Note117"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 720,
+        "width": 534,
+        "color": "#C7C2C2"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1552,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "cb928f32-7fb2-4ca3-9d03-c5e039cb56cf",
+      "name": "Sticky Note118"
+    },
+    {
+      "parameters": {
+        "content": "# `HITL` v.0.01\n# n8n Community Challenge \n",
+        "height": 128,
+        "width": 480,
+        "color": "#AA83D9"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3392,
+        -640
+      ],
+      "typeVersion": 1,
+      "id": "39be91d6-3cee-43ae-81b4-636505501bd0",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": " ____________________\n  ### Primary Resources\n   -  Github\n   - Video Demo\n  - Google Sheets File\n   - Google Sheets Template\n-----\n  ### `Other Resources`\n  - n8n Automations (Workflow Templates)\n- Empty HITL Template (Without Nodes)\n- Coming Soon\n__________________________________\n",
+        "height": 240,
+        "width": 496,
+        "color": "#8CE59D"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3392,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "a30933f4-2cca-4f13-88fc-53952a9fabfa",
+      "name": "Sticky Note121"
+    },
+    {
+      "parameters": {
+        "content": "---\n# Gijs Hulsebos | [LinkedIn](https://www.linkedin.com/in/gijs-hulsebos-ai/) | [ X ](https://x.com/Gijs_Hulsebos)\n---\n",
+        "height": 80,
+        "width": 480,
+        "color": "#6AB4F1"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3392,
+        -496
+      ],
+      "typeVersion": 1,
+      "id": "78aca1e9-6391-4b0d-beed-baa58096b0dd",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 182,
+        "color": "#817979"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2880,
+        2064
+      ],
+      "typeVersion": 1,
+      "id": "393b9608-85a9-4073-a0ea-3860e654d8ac",
+      "name": "Sticky Note122"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#A47148"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2864,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "229e80aa-ddac-48b3-99e8-e53b8462be61",
+      "name": "Sticky Note123"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 182,
+        "color": "#AAA1A1"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2880,
+        1488
+      ],
+      "typeVersion": 1,
+      "id": "e65b7e39-e359-4238-8afc-eb993fc5f224",
+      "name": "Sticky Note124"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#BC8A5F"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2864,
+        1504
+      ],
+      "typeVersion": 1,
+      "id": "ad2ce2ac-d2e6-472e-8afc-c1f9039b406b",
+      "name": "Sticky Note125"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 182,
+        "color": "#B4ACAC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2880,
+        912
+      ],
+      "typeVersion": 1,
+      "id": "66a2c1bf-9886-4b8f-9ae5-a6570b6ac05c",
+      "name": "Sticky Note126"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#D4A276"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2864,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "66d06c8b-9f95-48df-9fab-7d0dde452a87",
+      "name": "Sticky Note127"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 182,
+        "color": "#C3BBBB"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2880,
+        336
+      ],
+      "typeVersion": 1,
+      "id": "f19bcda1-87b2-44e8-b4b2-3078df4bdbdd",
+      "name": "Sticky Note128"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#E7BC91"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2864,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "b87dec76-95b1-4d48-a38d-03bea0f09ae8",
+      "name": "Sticky Note129"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 720,
+        "width": 182,
+        "color": "#C7C2C2"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2880,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "06d2fd2f-2c27-4b6a-8ad0-7e63be7e8b34",
+      "name": "Sticky Note130"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 720,
+        "width": 710,
+        "color": "#C7C2C2"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3408,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "37dfc33b-1945-4dbb-a40f-30fc1f49f5cb",
+      "name": "Sticky Note131"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 534,
+        "color": "#C3BBBB"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3408,
+        336
+      ],
+      "typeVersion": 1,
+      "id": "7da2a6de-88e2-40f0-bc46-cdbe980b3ce2",
+      "name": "Sticky Note132"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 534,
+        "color": "#B4ACAC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3408,
+        912
+      ],
+      "typeVersion": 1,
+      "id": "421ec522-eae4-4510-8142-9c54694b6a92",
+      "name": "Sticky Note133"
+    },
+    {
+      "parameters": {
+        "content": "# [ABOUT.md]()\n\n\n",
+        "height": 544,
+        "width": 496,
+        "color": "#FEAD85"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3392,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "88ebfeae-1db3-487f-a61f-7524e0a030b8",
+      "name": "Sticky Note134"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 534,
+        "color": "#AAA1A1"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3408,
+        1488
+      ],
+      "typeVersion": 1,
+      "id": "112e5be0-bd1f-4e5c-a5e0-a5eca2a479ad",
+      "name": "Sticky Note135"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 534,
+        "color": "#817979"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3408,
+        2064
+      ],
+      "typeVersion": 1,
+      "id": "4f69a8a1-a99e-4be5-bceb-141405f91ee9",
+      "name": "Sticky Note136"
+    },
+    {
+      "parameters": {
+        "content": "# [Technical Set-Up]()",
+        "height": 544,
+        "width": 496,
+        "color": "#EC8A83"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3392,
+        2080
+      ],
+      "typeVersion": 1,
+      "id": "6f5f9d12-643e-4ad9-9330-93590f14badd",
+      "name": "Sticky Note137"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 544,
+        "width": 150,
+        "color": "#F5D5B7"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2864,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "95b88ad1-e6c6-4f6d-8d09-dc7acad87b5f",
+      "name": "Sticky Note138"
+    },
+    {
+      "parameters": {
+        "content": "\n\n \n\n\n",
+        "height": 2944,
+        "width": 544,
+        "color": "#3E3C3C"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3424,
+        -672
+      ],
+      "typeVersion": 1,
+      "id": "208a3517-f03a-4b60-b701-fd1902a4c7a0",
+      "name": "Sticky Note139"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 96,
+        "width": 150,
+        "color": "#F5DFCC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2864,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "daa7a1ac-2c3d-44ca-8812-ae6c269b7954",
+      "name": "Sticky Note140"
+    },
+    {
+      "parameters": {
+        "content": "# [Workflow Guide]()",
+        "height": 96,
+        "width": 502,
+        "color": "#FCC17D"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3392,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "f6b9bf4a-7fc1-4419-b25b-ad3ca3870e4c",
+      "name": "Sticky Note141"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sf1",
+              "name": "lastFeedback",
+              "value": "={{ $json['Revision notes'] || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dbac4ffc-fb40-42d6-a9c8-a9a190d76e16",
+      "name": "Sofia - Rejection",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -464,
+        1600
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sf1",
+              "name": "lastFeedback",
+              "value": "={{ $json['Revision notes'] || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1162e369-b66d-4de3-b72b-c53e1d924db3",
+      "name": "Marcus - Rejection",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -656,
+        1744
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "agency-output",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2400,
+        2256
+      ],
+      "id": "80c65ff0-3734-41e8-b2de-27d6f57ad4eb",
+      "name": "Webhook3",
+      "webhookId": "b4cea71d-6dc7-4054-bab3-826044ddba75"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "agency-sofia",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2400,
+        512
+      ],
+      "id": "a41e0738-c9fe-4e15-9d8d-3b866b1f941b",
+      "name": "Sofia Sheet Trigger",
+      "webhookId": "b4cea71d-6dc7-4054-bab3-826044ddba75"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "agency-marcus",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2400,
+        1088
+      ],
+      "id": "7e4340ec-c879-4e95-b08b-4f004b01ffc8",
+      "name": "Marcus Sheet Trigger",
+      "webhookId": "b4cea71d-6dc7-4054-bab3-826044ddba75"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "agency-taylor",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2400,
+        1648
+      ],
+      "id": "4adc5bdd-b64f-4fc1-aede-3bc8ac6339c1",
+      "name": "Taylor Sheet Trigger",
+      "webhookId": "b4cea71d-6dc7-4054-bab3-826044ddba75"
+    },
+    {
+      "parameters": {
+        "content": "\n\n \n\n\n",
+        "height": 3440,
+        "width": 5616,
+        "color": "#4F4A4A"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3472,
+        -720
+      ],
+      "typeVersion": 1,
+      "id": "b9a3359c-124c-4264-b3d4-c7399710663f",
+      "name": "Sticky Note142"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/agency-taylor",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -48,
+        1264
+      ],
+      "id": "cef214ab-7951-4422-abe0-3f48218d94b7",
+      "name": "Taylor Trigger RQ"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/agency-taylor",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -48,
+        1056
+      ],
+      "id": "29900ee2-723a-4edf-8cc3-38b52b59f010",
+      "name": "Marcus Revision RQ"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/agency-marcus",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -48,
+        672
+      ],
+      "id": "0d5a1051-81f3-4639-8121-f301bc9744d7",
+      "name": "Marcus Trigger RQ"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/agency-sofia",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "Submitted At",
+              "value": "={{ $json[\"Submitted At\"] }}"
+            },
+            {
+              "name": "Brand Name",
+              "value": "={{ $json[\"Brand Name\"] }}"
+            },
+            {
+              "name": "Brand Voice",
+              "value": "={{ $json[\"Brand Voice\"] }}"
+            },
+            {
+              "name": "Platform",
+              "value": "={{ $json.Platform }}"
+            },
+            {
+              "name": "Content Type",
+              "value": "={{ $json[\"Content Type\"] }}"
+            },
+            {
+              "name": "Topic Hint",
+              "value": "={{ $json[\"Topic Hint\"] }}"
+            },
+            {
+              "name": "Tone Note",
+              "value": "={{ $json[\"Tone Note\"] }}"
+            },
+            {
+              "name": "Status",
+              "value": "={{ $json.Status }}"
+            },
+            {
+              "name": "Target Step",
+              "value": "={{ $json[\"Target Step\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -48,
+        -64
+      ],
+      "id": "a54b92bb-7068-495e-a6af-bf05dc28ea56",
+      "name": "Sofia Trigger RQ"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/agency-sofia",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "Submitted At",
+              "value": "={{ $json[\"Submitted At\"] }}"
+            },
+            {
+              "name": "Brand Name",
+              "value": "={{ $json[\"Brand Name\"] }}"
+            },
+            {
+              "name": "Brand Voice",
+              "value": "={{ $json[\"Brand Voice\"] }}"
+            },
+            {
+              "name": "Platform",
+              "value": "={{ $json.Platform }}"
+            },
+            {
+              "name": "Content Type",
+              "value": "={{ $json[\"Content Type\"] }}"
+            },
+            {
+              "name": "Topic Hint",
+              "value": "={{ $json[\"Topic Hint\"] }}"
+            },
+            {
+              "name": "Tone Note",
+              "value": "={{ $json[\"Tone Note\"] }}"
+            },
+            {
+              "name": "Status",
+              "value": "={{ $json.Status }}"
+            },
+            {
+              "name": "Target Step",
+              "value": "={{ $json[\"Target Step\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -48,
+        480
+      ],
+      "id": "65c44aed-44d6-405b-9fcd-f90b92980f84",
+      "name": "Sofia Revision RQ"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/agency-taylor",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -48,
+        1888
+      ],
+      "id": "4773d206-4fa8-4bae-980f-cafc73f0bd5d",
+      "name": "Ouput Trigger RQ"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/agency-taylor",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -48,
+        1600
+      ],
+      "id": "b0c57339-da4b-43af-814a-d5b71c2b0fe9",
+      "name": "Sofia Rejection RQ"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/agency-taylor",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -48,
+        1744
+      ],
+      "id": "d1241960-bb78-41ac-9196-abffba90f7c6",
+      "name": "Marcus Rejection RQ"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 256,
+        "width": 502,
+        "color": "#C7C2C2"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3408,
+        -656
+      ],
+      "typeVersion": 1,
+      "id": "15e0d94c-2afd-49c8-98d9-0489587e487e",
+      "name": "Sticky Note143"
+    },
+    {
+      "parameters": {
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [
+        -608,
+        2336
+      ],
+      "id": "38a740fa-e962-4c52-843d-9f705008ebf5",
+      "name": "Create Tweet",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        2176
+      ],
+      "id": "0efa4660-5637-440d-9500-a21a7f99d3e7",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "ZCPbV7a4BZMtwtkS",
+          "name": "LinkedIn OAuth2 API"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "options": {
+          "channelId": "C0B6JFQQQUU",
+          "initialComment": "",
+          "title": ""
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -112,
+        2176
+      ],
+      "id": "8e6bc118-2377-430d-a29c-e4026b3e45b2",
+      "name": "Post Update LinkedIn",
+      "webhookId": "8f57d6b7-afaa-41ec-a3de-82c3f9fcadae",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "A9JgC24lhgYpdRsy",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "options": {
+          "channelId": "C0B6JFQQQUU",
+          "initialComment": "",
+          "title": ""
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -112,
+        2336
+      ],
+      "id": "0aeefe74-b043-4615-8dde-a9e8579e7178",
+      "name": "Post Update X",
+      "webhookId": "8f57d6b7-afaa-41ec-a3de-82c3f9fcadae",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "A9JgC24lhgYpdRsy",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        -64
+      ],
+      "id": "b38f132f-b211-4a6f-ba8b-2bb2384fe41e",
+      "name": "Error Phase A Trigger",
+      "webhookId": "541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "path": "541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        496
+      ],
+      "id": "5757552b-5ad5-4949-8d92-80176ecfa188",
+      "name": "Error Phase B Trigger",
+      "webhookId": "541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "path": "541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        1104
+      ],
+      "id": "79bd3cb1-46fe-4a8a-bd69-69ea619d7303",
+      "name": "Error Phase C Trigger",
+      "webhookId": "541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "path": "541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        1664
+      ],
+      "id": "5065b26b-23d7-45ec-814d-4272a947e957",
+      "name": "Error Phase D Trigger",
+      "webhookId": "541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "path": "541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        2240
+      ],
+      "id": "07d0d5f3-59da-4540-9d18-0c69af8bfafe",
+      "name": "Error Phase E Trigger",
+      "webhookId": "541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0B68UGBJJF",
+          "mode": "list",
+          "cachedResultName": "error-log"
+        },
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1952,
+        192
+      ],
+      "id": "e882b8be-7269-4424-bb5a-d9487c89a54e",
+      "name": "Error Log A",
+      "webhookId": "a2378aa5-92d6-42c5-ba1b-85ae8f7e0efb",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "A9JgC24lhgYpdRsy",
+          "name": "Slack OAuth2 API"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0B68UGBJJF",
+          "mode": "list",
+          "cachedResultName": "error-log"
+        },
+        "text": "Error Log",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1952,
+        768
+      ],
+      "id": "e9826019-aaa5-4e25-a774-4ef12b54aa34",
+      "name": "Error Log B",
+      "webhookId": "a2378aa5-92d6-42c5-ba1b-85ae8f7e0efb",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "A9JgC24lhgYpdRsy",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0B68UGBJJF",
+          "mode": "list",
+          "cachedResultName": "error-log"
+        },
+        "text": "Error log",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1952,
+        1344
+      ],
+      "id": "d39768bc-b2b5-4581-81b2-c07eb9a9a330",
+      "name": "Error Log C",
+      "webhookId": "a2378aa5-92d6-42c5-ba1b-85ae8f7e0efb",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "A9JgC24lhgYpdRsy",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0B68UGBJJF",
+          "mode": "list",
+          "cachedResultName": "error-log"
+        },
+        "text": "fdf",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1952,
+        1920
+      ],
+      "id": "7487dc0d-e68b-445b-9720-5aed3c7ca7df",
+      "name": "Error Log D",
+      "webhookId": "a2378aa5-92d6-42c5-ba1b-85ae8f7e0efb",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "A9JgC24lhgYpdRsy",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0B68UGBJJF",
+          "mode": "list",
+          "cachedResultName": "error-log"
+        },
+        "text": "fdddf",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1952,
+        2496
+      ],
+      "id": "a7ce281b-8878-43b1-80c7-01eb90e43cfe",
+      "name": "Error Log E",
+      "webhookId": "a2378aa5-92d6-42c5-ba1b-85ae8f7e0efb",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "A9JgC24lhgYpdRsy",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -1776,
+        192
+      ],
+      "id": "7b8b547b-91d4-4aa2-9851-9480e171e5dd",
+      "name": "Error Trigger A",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -1776,
+        768
+      ],
+      "id": "a9558495-511c-4d4e-9c42-3934f2c4ecff",
+      "name": "Error Trigger B"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -1776,
+        1344
+      ],
+      "id": "e5536fe6-f261-4cf8-a039-7143f752e116",
+      "name": "Error Trigger C"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -1776,
+        1920
+      ],
+      "id": "41b5c078-08e2-44e1-93da-60a1f5ad0109",
+      "name": "Error Trigger D"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gijs-hulsebos.app.n8n.cloud/webhook/541fd4b4-f1a0-4fa9-9648-6ecfebc1264f",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -1776,
+        2496
+      ],
+      "id": "f85db420-51ee-47a6-bcb9-ed8eb101c6c5",
+      "name": "Error Trigger E"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "63638055-c9ad-4560-9c50-dd1fd267b4c8",
+              "name": "Latency",
+              "value": "={{ $now.diff(DateTime.fromISO($json[\"Submitted At\"])).as('milliseconds') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        -64
+      ],
+      "id": "d0c3cc21-080c-4f1d-8c65-2fe76041043a",
+      "name": "Eval Edit Fields A"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "63638055-c9ad-4560-9c50-dd1fd267b4c8",
+              "name": "Latency",
+              "value": "={{ $now.diff(DateTime.fromISO($json[\"Submitted At\"])).as('milliseconds') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        1632
+      ],
+      "id": "44efb29d-95ec-4f2a-9221-419391f1595e",
+      "name": "Eval Edit D"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "63638055-c9ad-4560-9c50-dd1fd267b4c8",
+              "name": "Latency",
+              "value": "={{ $now.diff(DateTime.fromISO($json[\"Submitted At\"])).as('milliseconds') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        1056
+      ],
+      "id": "959cd1aa-afa9-4d20-8270-26d5866c58b8",
+      "name": "Eval Edit C"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "63638055-c9ad-4560-9c50-dd1fd267b4c8",
+              "name": "Latency",
+              "value": "={{ $now.diff(DateTime.fromISO($json[\"Submitted At\"])).as('milliseconds') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        480
+      ],
+      "id": "c75491f5-9d0a-4555-a23c-e0ac9b476b2b",
+      "name": "Eval Edit B"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "63638055-c9ad-4560-9c50-dd1fd267b4c8",
+              "name": "Latency",
+              "value": "={{ $now.diff(DateTime.fromISO($json[\"Submitted At\"])).as('milliseconds') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        2256
+      ],
+      "id": "8e092f37-656b-4f29-a830-3cd4fa5b8a47",
+      "name": "Eval Edit E"
+    },
+    {
+      "parameters": {
+        "operation": "setMetrics",
+        "metric": "customMetrics",
+        "metrics": {
+          "assignments": [
+            {
+              "name": "Stage 1 - Latency",
+              "value": "={{ $json.Latency }}",
+              "type": "number",
+              "id": "76a1ed10-373e-4d88-9b7b-bdc2883b582d"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        640,
+        -64
+      ],
+      "id": "a9e739ef-e61c-44a7-91dc-bafda68b4ea1",
+      "name": "Eval A"
+    },
+    {
+      "parameters": {
+        "source": "googleSheets",
+        "documentId": {
+          "__rl": true,
+          "value": "11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw",
+          "mode": "list",
+          "cachedResultName": "HITL - n8n Community Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 371758492,
+          "mode": "list",
+          "cachedResultName": "EVAL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit#gid=371758492"
+        },
+        "outputs": {
+          "values": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        640,
+        480
+      ],
+      "id": "b1de4381-dbb7-4a59-848b-c1ca88ed390f",
+      "name": "Eval B",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aAfp3HJhI2j06ZGZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "source": "googleSheets",
+        "documentId": {
+          "__rl": true,
+          "value": "11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw",
+          "mode": "list",
+          "cachedResultName": "HITL - n8n Community Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 371758492,
+          "mode": "list",
+          "cachedResultName": "EVAL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit#gid=371758492"
+        },
+        "outputs": {
+          "values": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        640,
+        1056
+      ],
+      "id": "1954a1e4-9d32-4199-baae-f5a461558f85",
+      "name": "Eval C",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aAfp3HJhI2j06ZGZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "source": "googleSheets",
+        "documentId": {
+          "__rl": true,
+          "value": "11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw",
+          "mode": "list",
+          "cachedResultName": "HITL - n8n Community Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 371758492,
+          "mode": "list",
+          "cachedResultName": "EVAL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit#gid=371758492"
+        },
+        "outputs": {
+          "values": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        640,
+        1632
+      ],
+      "id": "ea91aa58-2dcb-4227-92d8-2dc9d1f73cc0",
+      "name": "Eval D",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aAfp3HJhI2j06ZGZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "source": "googleSheets",
+        "documentId": {
+          "__rl": true,
+          "value": "11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw",
+          "mode": "list",
+          "cachedResultName": "HITL - n8n Community Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 371758492,
+          "mode": "list",
+          "cachedResultName": "EVAL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11gQ98danC35Mvlcn9fsoxnLUmIiqLCfVMZMkj3iccKw/edit#gid=371758492"
+        },
+        "outputs": {
+          "values": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        640,
+        2256
+      ],
+      "id": "3ed3d01c-e374-4561-b287-00c3266740a2",
+      "name": "Eval 3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aAfp3HJhI2j06ZGZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ed438577-5f88-4abe-8041-1039c2fe5493",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -4112,
+        -816
+      ],
+      "id": "74d90d5d-11cc-4f91-a8fb-75db65cbd510",
+      "name": "Webhook",
+      "webhookId": "ed438577-5f88-4abe-8041-1039c2fe5493"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "gijs-hulsebos.app.n8n.cloud",
+            "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "content-length": "122",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "accept-language": "en-GB,en-US;q=0.9,en;q=0.8",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "2a02:1810:2820:e100:9c37:ae37:b388:e5be",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "BE",
+            "cf-ray": "a0a8c7e67aabb729-BRU",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "origin": "https://ais-dev-s2davba6hm7vfomt6nhs3l-241191987649.europe-west2.run.app",
+            "priority": "u=1, i",
+            "referer": "https://ais-dev-s2davba6hm7vfomt6nhs3l-241191987649.europe-west2.run.app/",
+            "sec-ch-ua": "\"Google Chrome\";v=\"149\", \"Chromium\";v=\"149\", \"Not)A;Brand\";v=\"24\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"macOS\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "cross-site",
+            "x-forwarded-for": "2a02:1810:2820:e100:9c37:ae37:b388:e5be, 162.158.233.100",
+            "x-forwarded-host": "gijs-hulsebos.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-73-5d7fb6959d-d5dhw",
+            "x-is-trusted": "yes",
+            "x-real-ip": "2a02:1810:2820:e100:9c37:ae37:b388:e5be"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "clientName": "gijs",
+            "platform": "x",
+            "contentType": "product_announcement",
+            "topicHint": "test",
+            "toneNote": "",
+            "brandVoice": ""
+          },
+          "webhookUrl": "https://gijs-hulsebos.app.n8n.cloud/webhook/ed438577-5f88-4abe-8041-1039c2fe5493",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "Sofia Sheet Trigger": [
+      {
+        "json": {
+          "headers": {
+            "host": "gijs-hulsebos.app.n8n.cloud",
+            "user-agent": "n8n",
+            "content-length": "413",
+            "accept": "application/json,text/html,application/xhtml+xml,application/xml,text/*;q=0.9, image/*;q=0.8, */*;q=0.7",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "20.218.174.8",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "DE",
+            "cf-ray": "a0a8e58de8296e1d-FRA",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "x-forwarded-for": "20.218.174.8, 104.23.239.90",
+            "x-forwarded-host": "gijs-hulsebos.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-73-5d7fb6959d-4v7rt",
+            "x-is-trusted": "yes",
+            "x-real-ip": "20.218.174.8"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "Submitted At": "2026-06-12T14:35:37.588+02:00",
+            "Brand Name": "MedGen",
+            "Brand Voice": "Direct, confident, and human. Short sentences. Active voice. No jargon. Loopin has a clear point of view - state it plainly.",
+            "Platform": "X (Twitter)",
+            "Content Type": "Product announcement",
+            "Topic Hint": "New Automatic Media Post Generation with AI",
+            "Tone Note": "Friendly, modern, exciting",
+            "Status": "Input",
+            "Target Step": "Sofia"
+          },
+          "webhookUrl": "https://gijs-hulsebos.app.n8n.cloud/webhook/agency-sofia",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Brief Intake Form1": {
+      "main": [
+        [
+          {
+            "node": "Config — Brand + Brief1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config — Brand + Brief1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Log A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval -> Marcus": {
+      "main": [
+        [
+          {
+            "node": "Marcus Trigger RQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taylor - HITL": {
+      "main": [
+        [
+          {
+            "node": "Taylor - Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taylor - Review Agent": {
+      "main": [
+        [
+          {
+            "node": "Taylor Code",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Log D",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcus - Creative Agent": {
+      "main": [
+        [
+          {
+            "node": "Image Gen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Log C",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia - Research Agent": {
+      "main": [
+        [
+          {
+            "node": "Sofia Code",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Log B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia - Route": {
+      "main": [
+        [
+          {
+            "node": "Sofia - Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sofia - Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia - Feedback": {
+      "main": [
+        [
+          {
+            "node": "Sofia - Revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit Fields A",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sofia Trigger RQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia - Revision": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcus Revision": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit C",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval -> Taylor": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit C",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Taylor Trigger RQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia Code": {
+      "main": [
+        [
+          {
+            "node": "Sofia - Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Sofia Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia - HITL 1": {
+      "main": [
+        [
+          {
+            "node": "Sofia - Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcus- HITL": {
+      "main": [
+        [
+          {
+            "node": "Marcus - Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcus - Route": {
+      "main": [
+        [
+          {
+            "node": "Marcus - Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marcus - Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia - Merge": {
+      "main": [
+        [
+          {
+            "node": "Sofia - Angles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia - Angles": {
+      "main": [
+        [
+          {
+            "node": "Approval -> Marcus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia Slack": {
+      "main": [
+        [
+          {
+            "node": "Sofia - HITL 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcus - Merge": {
+      "main": [
+        [
+          {
+            "node": "Approval -> Taylor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taylor Code": {
+      "main": [
+        [
+          {
+            "node": "Taylor Slack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Taylor - Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Taylor - Route": {
+      "main": [
+        [
+          {
+            "node": "Sofia - Rejection",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marcus - Rejection",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Taylor - Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taylor Slack": {
+      "main": [
+        [
+          {
+            "node": "Taylor - HITL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taylor - Merge": {
+      "main": [
+        [
+          {
+            "node": "Taylor - Angles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taylor - Angles": {
+      "main": [
+        [
+          {
+            "node": "Approval -> Data Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval -> Data Output": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit D",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Ouput Trigger RQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Gen": {
+      "main": [
+        [
+          {
+            "node": "Upload a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload a file": {
+      "main": [
+        [
+          {
+            "node": "Marcus- HITL",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Marcus - Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Marcus - Feedback": {
+      "main": [
+        [
+          {
+            "node": "Marcus Revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Sofia - Research Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia LLM": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Sofia - Research Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcus LLM": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Marcus - Creative Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcus Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Marcus - Creative Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taylor LLM": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Taylor - Review Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taylor Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Taylor - Review Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia - Rejection": {
+      "main": [
+        [
+          {
+            "node": "Sofia Rejection RQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia Sheet Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sofia - Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcus Sheet Trigger": {
+      "main": [
+        [
+          {
+            "node": "Marcus - Creative Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taylor Sheet Trigger": {
+      "main": [
+        [
+          {
+            "node": "Taylor - Review Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcus - Rejection": {
+      "main": [
+        [
+          {
+            "node": "Marcus Rejection RQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Tweet": {
+      "main": [
+        [
+          {
+            "node": "Post Update X",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a post": {
+      "main": [
+        [
+          {
+            "node": "Post Update LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Update LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit E",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Update X": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit E",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output — Ready to Publish2": {
+      "main": [
+        [
+          {
+            "node": "Error Log E",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Tweet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Log A": {
+      "main": [
+        [
+          {
+            "node": "Error Trigger A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Log B": {
+      "main": [
+        [
+          {
+            "node": "Error Trigger B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Log C": {
+      "main": [
+        [
+          {
+            "node": "Error Trigger C",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Log D": {
+      "main": [
+        [
+          {
+            "node": "Error Trigger D",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Log E": {
+      "main": [
+        [
+          {
+            "node": "Error Trigger E",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook3": {
+      "main": [
+        [
+          {
+            "node": "Output — Ready to Publish2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eval Edit Fields A": {
+      "main": [
+        [
+          {
+            "node": "Eval A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eval Edit D": {
+      "main": [
+        [
+          {
+            "node": "Eval D",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eval Edit C": {
+      "main": [
+        [
+          {
+            "node": "Eval C",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eval Edit B": {
+      "main": [
+        [
+          {
+            "node": "Eval B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eval Edit E": {
+      "main": [
+        [
+          {
+            "node": "Eval 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcus Rejection RQ": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit D",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ouput Trigger RQ": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit D",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sofia Rejection RQ": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit D",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        []
+      ]
+    },
+    "Marcus Trigger RQ": {
+      "main": [
+        [
+          {
+            "node": "Eval Edit B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "214d9f28-287b-4222-a9ad-2be73d8ee95d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f8082f186cf5c3e9c5f7a44f4f0df065c9f09c331da4d8150c9e6e173042692f"
+  },
+  "nodeGroups": [],
+  "id": "Lu3ixcwvPtCHM86F",
+  "tags": []
+}
